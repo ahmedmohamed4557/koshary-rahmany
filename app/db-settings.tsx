@@ -142,7 +142,7 @@ export default function DbSettingsScreen() {
                 style={styles.input}
                 value={dbUser}
                 onChangeText={setDbUser}
-                placeholder="sa"
+                placeholder="ghoul"
                 placeholderTextColor={Colors.textMuted}
                 autoCapitalize="none"
                 textAlign="right"

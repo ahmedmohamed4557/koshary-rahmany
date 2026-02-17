@@ -4,8 +4,11 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Image } from 'react-native';
 import { useAuth } from '@/lib/auth-context';
 import Colors from '@/constants/colors';
+
+const logoImage = require('@/assets/images/logo.png');
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -45,7 +48,7 @@ export default function LoginScreen() {
         >
           <View style={styles.logoContainer}>
             <View style={styles.logoCircle}>
-              <Ionicons name="restaurant" size={48} color={Colors.primary} />
+              <Image source={logoImage} style={styles.logoImage} resizeMode="contain" />
             </View>
             <Text style={styles.title}>كشري الرحماني</Text>
             <Text style={styles.subtitle}>نظام إدارة المطعم</Text>
@@ -131,9 +134,9 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   logoCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
+    width: 120,
+    height: 120,
+    borderRadius: 60,
     backgroundColor: Colors.white,
     justifyContent: 'center',
     alignItems: 'center',
@@ -143,6 +146,11 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 8,
     elevation: 8,
+    overflow: 'hidden',
+  },
+  logoImage: {
+    width: 100,
+    height: 100,
   },
   title: {
     fontSize: 32,
