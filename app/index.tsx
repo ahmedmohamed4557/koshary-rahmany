@@ -10,14 +10,12 @@ export default function IndexScreen() {
   useEffect(() => {
     if (isLoading) return;
 
-    if (!isDbConnected) {
-      router.replace('/db-settings');
-    } else if (!user) {
+    if (!user) {
       router.replace('/login');
     } else {
       router.replace('/(main)/dashboard');
     }
-  }, [isLoading, isDbConnected, user]);
+  }, [isLoading, user]);
 
   return (
     <View style={styles.container}>

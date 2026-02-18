@@ -108,13 +108,6 @@ export default function LoginScreen() {
               </LinearGradient>
             </Pressable>
 
-            <Pressable
-              style={styles.settingsLink}
-              onPress={() => router.push('/db-settings')}
-            >
-              <Ionicons name="settings-outline" size={16} color={Colors.textSecondary} />
-              <Text style={styles.settingsLinkText}>إعدادات قاعدة البيانات</Text>
-            </Pressable>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

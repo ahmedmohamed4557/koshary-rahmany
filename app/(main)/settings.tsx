@@ -12,7 +12,7 @@ export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const { user, logout, isDbConnected } = useAuth();
   const roleId = user?.RoleID || 7;
-  const isAdmin = roleId === 1;
+  const isAdmin = roleId <= 2;
   const webTopInset = Platform.OS === 'web' ? 67 : 0;
 
   async function handleLogout() {
