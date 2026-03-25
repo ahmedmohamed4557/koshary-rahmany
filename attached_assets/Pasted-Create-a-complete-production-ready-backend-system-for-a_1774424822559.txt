@@ -1,0 +1,99 @@
+Create a complete production-ready backend system for a multi-branch restaurant management application called "Koshary Rahmany".
+
+Tech Stack:
+- Node.js + Express
+- SQL Server (do NOT create database, only use provided tables)
+- JWT Authentication
+- Bcrypt for password hashing
+- Socket.io for real-time updates
+
+Architecture:
+- Clean Architecture
+- Modular structure (controllers, routes, services, middlewares, config)
+
+Database:
+Use SQL Server with the following tables exactly as defined:
+Branches, Users, Roles, Sections, Items, Reports, Workers, Attendance, Penalties, Leaves, DatabaseSettings
+
+⚠ Do NOT create tables, only connect and query them.
+
+Core Features:
+
+1. Authentication:
+- Login with JWT
+- Password hashing with bcrypt
+- Role-based access control (RBAC)
+
+2. Multi-Branch System:
+- Users belong to branches
+- Admin can manage all branches
+- Other roles restricted by branch
+
+3. Roles & Permissions:
+Implement full RBAC system based on roles:
+Admin, SuperManager, BranchManager, SectionManager, KitchenManager, KitchenReports, Worker
+
+4. Reports System:
+- Create report
+- Assign to section
+- Status flow: Pending → InProgress → Done → Expired
+- Auto-expire reports based on ExpireTime
+- Send real-time notifications on expiration
+
+5. Workers System:
+- Manage workers per branch
+- Attendance tracking
+- Penalties
+- Leaves system
+
+6. Sections & Items:
+- Sections per branch
+- Items inside sections
+- Controlled by SectionManager
+
+7. Database Connection System:
+Create dynamic database connection using DatabaseSettings table:
+- ServerName
+- DatabaseName
+- DbUser
+- DbPassword
+
+Include:
+- API endpoint to test DB connection
+- Save connection settings
+- Reconnect dynamically
+
+8. Real-time System:
+Use Socket.io for:
+- New reports
+- Report status updates
+- Expiration alerts
+
+9. Notifications:
+- Notify Admin, BranchManager, KitchenManager on report expiration
+
+10. Security:
+- Validate all inputs
+- Protect routes with middleware
+- Encrypt sensitive data
+
+Project Structure:
+- config/
+- controllers/
+- routes/
+- services/
+- middleware/
+- sockets/
+- utils/
+
+Extras:
+- Add error handling middleware
+- Add logging
+- Add sample API routes for all modules
+- Make code clean and scalable
+- Add comments
+
+Finally:
+- Provide full instructions to run the server
+- Provide .env example
+- Ensure no crashes and stable performance
