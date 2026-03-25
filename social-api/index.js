@@ -1,7 +1,3 @@
-require('dotenv').config({ path: require('path').join(__dirname, '.env') });
-if (!process.env.MONGODB_URI) {
-  require('dotenv').config();
-}
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -15,16 +11,21 @@ const followRoutes = require('./routes/follows');
 const simulateRoutes = require('./routes/simulate');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/social_app';
+const PORT = process.env.SOCIAL_PORT || 3001;
+const rawUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/social_app';
+const MONGODB_URI = rawUri.trim().replace(/^["']|["']$/g, '');
 
 app.use(cors());
 app.use(express.json());
+
+const uriPreview = MONGODB_URI.substring(0, 20) + '...' + MONGODB_URI.slice(-10);
+console.log(`🔌 Connecting to MongoDB: ${uriPreview}`);
 
 mongoose.connect(MONGODB_URI)
   .then(() => console.log('✅ Connected to MongoDB'))
   .catch(err => {
     console.error('❌ MongoDB connection error:', err.message);
+    console.error('   URI starts with:', MONGODB_URI.substring(0, 30));
     process.exit(1);
   });
 
