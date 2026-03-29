@@ -27,7 +27,7 @@
       "distribution": "internal",
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_DOMAIN": "your-app-name.up.railway.app"
+        "EXPO_PUBLIC_DOMAIN": "koshary-rahmany-production.up.railway.app"
       }
     }
   },
