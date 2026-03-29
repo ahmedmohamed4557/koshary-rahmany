@@ -8,11 +8,14 @@ import { QueryClient, QueryFunction } from "@tanstack/react-query";
 export function getApiUrl(): string {
   let host = process.env.EXPO_PUBLIC_DOMAIN;
 
+  // Use default domain if not set
   if (!host) {
-    throw new Error("EXPO_PUBLIC_DOMAIN is not set");
+    host = "localhost:3000";
   }
 
-  let url = new URL(`https://${host}`);
+  // Use http for localhost, https for production
+  const protocol = host.includes("localhost") ? "http" : "https";
+  let url = new URL(`${protocol}://${host}`);
 
   return url.href;
 }

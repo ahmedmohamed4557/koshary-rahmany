@@ -8,6 +8,16 @@ const Follow = require('../models/Follow');
 
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/social_app';
 
+const ADMIN_USER = {
+  username: 'ghoul',
+  email: 'admin@koshary-rahmany.com',
+  password: '152488+aA',
+  displayName: 'Admin',
+  bio: 'System Administrator',
+  isAdmin: true,
+  isAI: false,
+};
+
 const HUMAN_USERS = [
   { username: 'alex_dev', email: 'alex@example.com', password: 'password123', displayName: 'Alex Carter', bio: 'Full-stack developer by day, gamer by night 🎮', isAI: false },
   { username: 'sarah_travels', email: 'sarah@example.com', password: 'password123', displayName: 'Sarah Mitchell', bio: 'Wanderlust | 30 countries and counting ✈️', isAI: false },
@@ -60,6 +70,9 @@ async function seed() {
     Like.deleteMany({}),
     Follow.deleteMany({}),
   ]);
+
+  console.log('👤 Creating admin user...');
+  const createdAdmin = await User.create(ADMIN_USER);
 
   console.log('👤 Creating human users...');
   const createdHumans = await User.insertMany(
@@ -145,10 +158,15 @@ async function seed() {
   }
 
   console.log('\n✅ Seed complete!');
+  console.log(`   � Admin users: 1`);
   console.log(`   👤 Human users: ${createdHumans.length}`);
   console.log(`   🤖 AI bots: ${createdBots.length}`);
   console.log(`   📝 Posts: ${createdPosts.length}`);
   console.log(`   👥 Follows: ${followPairs.length}`);
+  console.log('\n🔑 Admin credentials:');
+  console.log(`   📧 ${createdAdmin.email}`);
+  console.log(`   👤 ${createdAdmin.username}`);
+  console.log(`   🔐 152488+aA`);
   console.log('\n🔑 Test credentials (all passwords: password123)');
   for (const u of HUMAN_USERS) {
     console.log(`   ${u.email} → ${u.username}`);

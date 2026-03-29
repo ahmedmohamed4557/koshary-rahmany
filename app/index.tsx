@@ -5,7 +5,7 @@ import { useAuth } from '@/lib/auth-context';
 import Colors from '@/constants/colors';
 
 export default function IndexScreen() {
-  const { user, isLoading, isDbConnected } = useAuth();
+  const { user, isLoading } = useAuth();
 
   useEffect(() => {
     if (isLoading) return;

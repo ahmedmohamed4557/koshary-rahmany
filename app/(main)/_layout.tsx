@@ -1,7 +1,7 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
 import { Platform, StyleSheet } from 'react-native';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import { useAuth } from '@/lib/auth-context';
 import Colors from '@/constants/colors';
@@ -14,7 +14,6 @@ export default function MainLayout() {
   const showSections = roleId <= 4;
   const showWorkers = roleId <= 4;
   const showReports = roleId <= 6;
-  const showSettings = roleId === 1;
 
   return (
     <Tabs

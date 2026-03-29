@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator, ScrollView, Alert, Platform } from 'react-native';
+import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,7 +11,7 @@ import Colors from '@/constants/colors';
 
 export default function DbSettingsScreen() {
   const insets = useSafeAreaInsets();
-  const { setDbConnected, checkDbStatus, isDbConnected } = useAuth();
+  const { setDbConnected, isDbConnected } = useAuth();
   const [server, setServer] = useState('');
   const [database, setDatabase] = useState('KosharyRahmanyDB');
   const [dbUser, setDbUser] = useState('');

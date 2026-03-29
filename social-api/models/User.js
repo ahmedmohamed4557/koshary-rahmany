@@ -36,6 +36,10 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: '',
   },
+  isAdmin: {
+    type: Boolean,
+    default: false,
+  },
   isAI: {
     type: Boolean,
     default: false,
